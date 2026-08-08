@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kotnect - PC Canvas Admin</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Kotnect Control Panel</h1>
+        
+        <div style="display: flex; gap: 30px; align-items: center;">
+            <img src="/static/qr_connect.png" alt="Scan to Connect" style="width: 110px; height: 110px; border-radius: 8px; border: 2px solid #333;">
+            <div>
+                <p><strong>Connection PIN:</strong> <span style="color: #6366f1; font-size: 1.5rem; font-weight: bold;">{{ pin }}</span></p>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="btn" onclick="addElement('tile')">Add Tile/Button</button>
+                    <button class="btn" onclick="addElement('slider')">Add Slider</button>
+                    <button class="btn" onclick="addElement('text')">Add Text Title</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="phone-viewport-container">
+            <div id="phoneCanvas" class="phone-canvas"></div>
+        </div>
+
+        <div id="inspectorPanel" class="inspector-panel" style="display: none;">
+            <label>Title/Label:</label>
+            <input type="text" id="inspLabel" oninput="updateSelectedElement()">
+
+            <div id="tileOptions" style="display: inline-flex; gap: 10px; align-items: center;">
+                <label>Mode:</label>
+                <select id="inspMode" onchange="updateSelectedElement()">
+                    <option value="click">Click</option>
+                    <option value="toggle">Toggle</option>
+                </select>
+
+                <label>Type:</label>
+                <select id="inspActionType" onchange="updateSelectedElement()">
+                    <option value="key">Keyboard Key</option>
+                    <option value="app">Open PC App</option>
+                </select>
+
+                <label>Target (Key e.g. 'a' or App Path e.g. 'C:\app.exe'):</label>
+                <input type="text" id="inspTarget" oninput="updateSelectedElement()">
+
+                <label>Image:</label>
+                <input type="file" id="inspImage" accept="image/*" onchange="uploadImageForSelected()">
+            </div>
+
+            <div id="sliderOptions" style="display: none; gap: 10px; align-items: center;">
+                <label>Slider Function:</label>
+                <select id="inspSliderFunc" onchange="updateSelectedElement()">
+                    <option value="volume">System Volume</option>
+                    <option value="custom">Number Range</option>
+                </select>
+            </div>
+
+            <button class="btn" style="background:#ef4444;" onclick="deleteSelectedElement()">Delete Element</button>
+        </div>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
